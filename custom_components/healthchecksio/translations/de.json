@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Healthchecks.io",
+        "description": "Hilfe zur Konfiguration findest du hier: https://github.com/custom-components/healthchecksio",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "check": "Check-ID",
+          "self_hosted": "Selbst gehostete Instanz verwenden"
+        }
+      },
+      "self_hosted": {
+        "title": "Selbst gehostete Instanz von Healthchecks.io",
+        "description": "Hilfe zur Konfiguration findest du hier: https://github.com/custom-components/healthchecksio",
+        "data": {
+          "site_root": "Stamm-URL der Instanz",
+          "ping_endpoint": "Ping-Endpunkt"
+        }
+      }
+    },
+    "error": {
+      "auth": "API-Schlüssel, Check-ID, Stamm-URL oder Ping-Endpunkt ist falsch."
+    },
+    "abort": {
+      "single_instance_allowed": "Es ist nur eine Konfiguration von Healthchecks.io möglich."
+    }
+  }
+}
