@@ -7,6 +7,7 @@ from datetime import timedelta
 from homeassistant.const import Platform
 
 DOMAIN = "healthchecksio"
+ENTRY_TITLE = "Healthchecks.io"
 MIN_TIME_BETWEEN_UPDATES = timedelta(seconds=300)
 PLATFORMS = [
     Platform.BINARY_SENSOR,
