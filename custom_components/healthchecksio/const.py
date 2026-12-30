@@ -10,11 +10,15 @@ DOMAIN = "healthchecksio"
 MIN_TIME_BETWEEN_UPDATES = timedelta(seconds=300)
 PLATFORMS = [
     Platform.BINARY_SENSOR,
+    Platform.SENSOR,
 ]
 
 ISSUE_URL = "https://github.com/custom-components/healthchecksio/issues"
 ATTRIBUTION = "Data from this is provided by healthchecks.io."
 
 BINARY_SENSOR_DEVICE_CLASS = "connectivity"
+
+# The possible values of "status" in the Healthchecks.io Management API v1.
+CHECK_STATUSES = ["new", "started", "up", "grace", "down", "paused"]
 
 OFFICIAL_SITE_ROOT = "https://healthchecks.io"
