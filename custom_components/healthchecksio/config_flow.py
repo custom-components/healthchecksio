@@ -12,7 +12,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import DOMAIN, OFFICIAL_SITE_ROOT
+from .const import DOMAIN, ENTRY_TITLE, OFFICIAL_SITE_ROOT
 
 LOGGER = getLogger(__name__)
 
@@ -52,9 +52,7 @@ class BlueprintFlowHandler(config_entries.ConfigFlow):
                 )
                 if valid:
                     user_input["self_hosted"] = False
-                    return self.async_create_entry(
-                        title=user_input["check"], data=user_input
-                    )
+                    return self.async_create_entry(title=ENTRY_TITLE, data=user_input)
                 else:
                     self._errors["base"] = "auth"
 
@@ -96,7 +94,7 @@ class BlueprintFlowHandler(config_entries.ConfigFlow):
         if valid:
             # merge data from initial config flow and this flow
             data = {**self.initial_data, **user_input}
-            return self.async_create_entry(title=self.initial_data["check"], data=data)
+            return self.async_create_entry(title=ENTRY_TITLE, data=data)
         else:
             self._errors["base"] = "auth"
 

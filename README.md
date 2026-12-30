@@ -32,6 +32,11 @@ This is the ID of the check that the integration should update. It looks somethi
 - Pings the specified Healthchecks.io check every 5 minutes to monitor the state of Home Assistant.
 - Pulls your other Healthchecks.io checks as entities, so you can monitor their statuses directly in Home Assistant.
 
+Every check gets two entities:
+
+- A connectivity binary sensor, which is only off when the check is down.
+- A status sensor with the exact status: `new`, `started`, `up`, `grace` (late, but still within the grace time), `down` or `paused`.
+
 ### API Key
 
 The API key to your account. You can find it under the "Settings" tab in your project.

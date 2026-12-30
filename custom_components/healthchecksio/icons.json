@@ -1,0 +1,16 @@
+{
+    "entity": {
+        "sensor": {
+            "status": {
+                "default": "mdi:check-circle-outline",
+                "state": {
+                    "started": "mdi:dots-horizontal",
+                    "up": "mdi:check-circle",
+                    "grace": "mdi:alert-circle",
+                    "down": "mdi:bell-ring",
+                    "paused": "mdi:bell-off"
+                }
+            }
+        }
+    }
+}

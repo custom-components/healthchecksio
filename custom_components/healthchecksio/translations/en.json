@@ -25,5 +25,19 @@
         "abort": {
             "single_instance_allowed": "Only a single configuration of Blueprint is allowed."
         }
+    },
+    "entity": {
+        "sensor": {
+            "status": {
+                "state": {
+                    "new": "New",
+                    "started": "Started",
+                    "up": "Up",
+                    "grace": "Late",
+                    "down": "Down",
+                    "paused": "Paused"
+                }
+            }
+        }
     }
 }
