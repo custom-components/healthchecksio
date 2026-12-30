@@ -50,8 +50,8 @@ class HealthchecksioStatusSensor(CoordinatorEntity, SensorEntity):
         self._ping_url = ping_url
         self._unique_key = unique_key
 
-        check_id = ping_url.split("/")[-1] if ping_url else unique_key
-        self._attr_unique_id = f"{check_id}_status"
+        self._check_id = ping_url.split("/")[-1] if ping_url else unique_key
+        self._attr_unique_id = f"{self._check_id}_status"
 
         self._attr_device_info = {
             "identifiers": {(DOMAIN, self.coordinator.config_entry.entry_id)},
@@ -70,8 +70,9 @@ class HealthchecksioStatusSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def name(self):
-        """Return the name of the sensor."""
-        return f"{self.get_check().get('name', self._check_name)} status"
+        """Return the name of the sensor, with the check ID if it has no name."""
+        check_name = self.get_check().get("name", self._check_name) or self._check_id
+        return f"{check_name} status"
 
     @property
     def native_value(self) -> str | None:
